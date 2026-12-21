@@ -1,4 +1,6 @@
-public class GeneralProduct extends Product{
+package model;
+
+public class GeneralProduct extends Product {
 
     public GeneralProduct(String id, String name, double price, int stock) {
         super(id, name, price, stock);

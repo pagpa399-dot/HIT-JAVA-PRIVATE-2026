@@ -1,3 +1,11 @@
+package dao.impl;
+
+import dao.ProductDAO;
+import dao.DbConnection;
+import model.Book;
+import model.Cake;
+import model.GeneralProduct;
+import model.Product;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,7 +15,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductDao{
+public class ProductDaoImpl implements ProductDAO{
 
     public void addProduct(Product product) throws SQLException {
         String sql = "INSERT INTO products(id, name, price, stock, type, author, brand) "

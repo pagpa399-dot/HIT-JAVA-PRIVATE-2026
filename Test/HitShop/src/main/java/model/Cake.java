@@ -1,4 +1,6 @@
-public class Cake extends Product{
+package model;
+
+public class Cake extends Product {
     private String brand;
 
     public Cake(String id, String name, double price, int stock, String brand) {

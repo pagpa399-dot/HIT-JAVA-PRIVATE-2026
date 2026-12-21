@@ -1,3 +1,11 @@
+package dao.impl;
+
+import dao.OrderDAO;
+import dao.DbConnection;
+import model.Customer;
+import model.Order;
+import model.Product;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -5,10 +13,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Orderdao{
+public class OrderdaoImpl implements OrderDAO{
 
-    private CustomerDao customerDAO = new CustomerDao();
-    private ProductDao productDAO = new ProductDao();
+    private CustomerDaoImpl customerDAO = new CustomerDaoImpl();
+    private ProductDaoImpl productDAO = new ProductDaoImpl();
 
     public void addOrder(Order order) throws SQLException {
         String sql = "INSERT INTO orders(id, customer_id, product_id, quantity) "
@@ -70,7 +78,7 @@ public class Orderdao{
         return orders;
     }
 
-    public void updateOrder(String oldId, Order order) throws SQLException {
+    public boolean updateOrder(String oldId, Order order) throws SQLException {
         String sql = "UPDATE orders SET id = ?, customer_id = ?, "
                 + "product_id = ?, quantity = ? WHERE id = ?";
 
@@ -83,11 +91,16 @@ public class Orderdao{
             ps.setInt(4, order.getQuantity());
             ps.setString(5, oldId);
 
-            ps.executeUpdate();
+            int result = ps.executeUpdate();
+            if (result > 0) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
-    public void deleteOrder(String id) throws SQLException {
+    public boolean deleteOrder(String id) throws SQLException {
         String sql = "DELETE FROM orders WHERE id = ?";
 
         try (Connection conn = DbConnection.getConnection();
@@ -95,7 +108,12 @@ public class Orderdao{
 
             ps.setString(1, id);
 
-            ps.executeUpdate();
+            int result = ps.executeUpdate();
+            if (result > 0) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 

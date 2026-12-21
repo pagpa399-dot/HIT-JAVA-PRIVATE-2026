@@ -1,11 +1,13 @@
+package dao;
 
+import model.Product;
 import java.sql.SQLException;
+import java.util.List;
 
-public interface ProductService {
+public interface ProductDAO {
     void addProduct(Product product) throws SQLException;
 
     Product findById(String id) throws SQLException;
 
-    void printProducts() throws SQLException;
+    List<Product> findAll() throws SQLException;
 }
-

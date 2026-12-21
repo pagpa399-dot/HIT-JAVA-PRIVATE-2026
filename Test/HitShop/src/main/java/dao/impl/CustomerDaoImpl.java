@@ -1,9 +1,15 @@
+package dao.impl;
+
+import dao.CustomerDAO;
+import dao.DbConnection;
+import model.Customer;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class CustomerDao {
+public class CustomerDaoImpl implements CustomerDAO{
 
     public void addCustomer(Customer customer) throws SQLException {
         String sql = "INSERT INTO customers(id, name, phone) VALUES (?, ?, ?)";

@@ -1,4 +1,6 @@
-public class Book extends Product{
+package model;
+
+public class Book extends Product {
     private String author;
 
     public Book(String id, String name, double price, int stock, String author) {
